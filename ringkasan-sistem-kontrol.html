@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dokumentasi Sistem Kontrol Perangkat</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 13px;
+      color: #1a1a1a;
+      background: #fff;
+      padding: 40px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* HEADER */
+    .header {
+      border-bottom: 3px solid #1a56db;
+      padding-bottom: 16px;
+      margin-bottom: 28px;
+    }
+    .header h1 {
+      font-size: 22px;
+      color: #1a56db;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .header .subtitle {
+      font-size: 12px;
+      color: #555;
+      margin-top: 4px;
+    }
+
+    /* SECTION */
+    .section {
+      margin-bottom: 28px;
+    }
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1a56db;
+      background: #eff6ff;
+      padding: 6px 12px;
+      border-left: 4px solid #1a56db;
+      margin-bottom: 12px;
+      border-radius: 0 4px 4px 0;
+    }
+
+    /* BADGE */
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .badge-red    { background: #fee2e2; color: #b91c1c; }
+    .badge-green  { background: #dcfce7; color: #15803d; }
+    .badge-blue   { background: #dbeafe; color: #1d4ed8; }
+    .badge-yellow { background: #fef9c3; color: #92400e; }
+    .badge-gray   { background: #f1f5f9; color: #475569; }
+
+    /* TABLE */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+    th {
+      background: #1a56db;
+      color: #fff;
+      padding: 8px 10px;
+      text-align: left;
+      font-weight: 600;
+    }
+    td {
+      padding: 7px 10px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    tr:last-child td { border-bottom: none; }
+
+    /* DIAGRAM */
+    .diagram {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      padding: 20px 24px;
+      border-radius: 8px;
+      margin: 12px 0;
+      line-height: 1.7;
+      overflow-x: auto;
+    }
+    .diagram .comment { color: #64748b; }
+    .diagram .highlight { color: #38bdf8; font-weight: bold; }
+    .diagram .ok { color: #4ade80; }
+    .diagram .warn { color: #facc15; }
+
+    /* INFO BOX */
+    .info-box {
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 10px 0;
+      font-size: 12px;
+    }
+    .warn-box {
+      border: 1px solid #fde68a;
+      background: #fffbeb;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 10px 0;
+      font-size: 12px;
+    }
+    .ok-box {
+      border: 1px solid #bbf7d0;
+      background: #f0fdf4;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 10px 0;
+      font-size: 12px;
+    }
+    .box-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    /* LIST */
+    ul, ol { padding-left: 20px; }
+    li { margin-bottom: 5px; line-height: 1.5; }
+
+    /* GRID */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+    .card {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .card h4 {
+      font-size: 12px;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 4px;
+    }
+
+    /* FOOTER */
+    .footer {
+      margin-top: 36px;
+      padding-top: 12px;
+      border-top: 1px solid #e5e7eb;
+      font-size: 11px;
+      color: #9ca3af;
+      text-align: center;
+    }
+
+    /* PRINT */
+    @media print {
+      body { padding: 20px; font-size: 12px; }
+      .diagram { font-size: 11px; }
+      .section { page-break-inside: avoid; }
+    }
+
+    .number-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      background: #1a56db;
+      color: white;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 700;
+      margin-right: 6px;
+      flex-shrink: 0;
+    }
+    .flex-row { display: flex; align-items: flex-start; margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>Dokumentasi Sistem Kontrol Perangkat</h1>
+  <div class="subtitle">Ringkasan Diskusi Teknis &mdash; Perangkat Bawah (ESP32) &amp; Perangkat Atas (STM32) &mdash; 7 Juni 2026</div>
+</div>
+
+<!-- 1. GAMBARAN SISTEM -->
+<div class="section">
+  <div class="section-title">1. Gambaran Umum Sistem</div>
+  <div class="grid-2">
+    <div class="card">
+      <h4>Perangkat Bawah</h4>
+      <ul>
+        <li>MCU: <strong>ESP32</strong></li>
+        <li>Koneksi ke HP: <strong>Bluetooth</strong></li>
+        <li>Output: <strong>5 relay</strong> (kontrol daya &amp; sistem)</li>
+        <li>Salah satu relay menyalakan perangkat atas</li>
+        <li>PCB: <strong>Custom cetak</strong></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Perangkat Atas</h4>
+      <ul>
+        <li>MCU: <strong>STM32F103 (Bluepill)</strong> &mdash; sementara</li>
+        <li>MCU target: <strong>STM32F4 (Blackpill)</strong></li>
+        <li>Beban relay: Rotator, Lampu Flash, Fan</li>
+        <li>PCB: <strong>Matrix / perfboard</strong></li>
+        <li>Relay modul: <strong>Active LOW, sudah ada dioda</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- 2. ALUR KOMUNIKASI -->
+<div class="section">
+  <div class="section-title">2. Alur Sistem &amp; Komunikasi</div>
+  <div class="diagram">
+<span class="comment">┌─────────────────────────────────────────────────────────────────────┐</span>
+<span class="comment">│                        ALUR SISTEM LENGKAP                         │</span>
+<span class="comment">└─────────────────────────────────────────────────────────────────────┘</span>
+
+ [Handphone]
+      │
+      │  Bluetooth (BT)
+      ▼
+ [ESP32 Perangkat Bawah]
+      │                     ┌─ Relay 1: Power Perangkat Atas ─────────────┐
+      │                     ├─ Relay 2: ...                               │
+      ├── 5x Relay ─────────├─ Relay 3: ...                               │
+      │                     ├─ Relay 4: ...                               │
+      │                     └─ Relay 5: ...                               │
+      │                                                                   │
+      │  RS485 (Modbus RTU)                                               │
+      │  Kabel STP Twisted Pair                                           │
+      ▼                                                                   ▼
+ [STM32 Perangkat Atas] ◄──── Power dari Relay 1 ────────────────────────┘
+      │
+      ├── Relay → <span class="highlight">Rotator</span>    (motor, induktif)
+      ├── Relay → <span class="highlight">Lampu Flash</span>
+      └── Relay → <span class="highlight">Fan Pendingin</span> (motor, induktif)
+  </div>
+
+  <table>
+    <tr>
+      <th>Parameter RS485</th>
+      <th>Nilai</th>
+      <th>Keterangan</th>
+    </tr>
+    <tr>
+      <td>Protokol</td>
+      <td>Modbus RTU</td>
+      <td>Standar industri, ada CRC otomatis</td>
+    </tr>
+    <tr>
+      <td>Baud rate</td>
+      <td>9600 – 115200 bps</td>
+      <td>Mulai dari 9600, naikkan bertahap</td>
+    </tr>
+    <tr>
+      <td>Terminasi</td>
+      <td>120Ω di kedua ujung</td>
+      <td>Di sisi ESP32 bawah DAN STM32 atas</td>
+    </tr>
+    <tr>
+      <td>Kabel</td>
+      <td>STP Twisted Pair</td>
+      <td>Shield di-ground hanya di sisi ESP32 (master)</td>
+    </tr>
+    <tr>
+      <td>Transceiver</td>
+      <td>MAX485 / SP3485</td>
+      <td>Letakkan dekat pin UART STM32</td>
+    </tr>
+  </table>
+</div>
+
+<!-- 3. DIAGNOSA MASALAH -->
+<div class="section">
+  <div class="section-title">3. Diagnosa: Mengapa ESP32 Hang Saat Boot?</div>
+
+  <div class="warn-box">
+    <div class="box-title">Gejala</div>
+    ESP32 perangkat atas hang setiap kali pertama dinyalakan melalui relay. Setelah tombol reset ditekan, ESP32 bekerja normal meskipun relay-relay dikontrol berkali-kali.
+  </div>
+
+  <div class="diagram">
+<span class="comment">─── TIMELINE MASALAH ───────────────────────────────────────────────</span>
+
+ t=0   Relay perangkat bawah ON → tegangan masuk ke perangkat atas
+         │
+         ├─ Inrush current → tegangan tidak langsung stabil
+         │   (ada spike / dip sesaat)
+         │
+         ▼
+       ESP32 mulai boot → membaca SPI Flash eksternal
+         │
+         ├─ SPI Flash SANGAT sensitif terhadap tegangan tidak stabil
+         │
+         ▼
+       <span class="warn">Brownout / korupsi baca flash → ESP32 HANG</span>
+
+ Tekan RESET:
+         │
+         ├─ Power sudah stabil (inrush sudah selesai)
+         │
+         ▼
+       <span class="ok">ESP32 boot normal ✓ → operasi relay aman karena power stabil</span>
+
+<span class="comment">─── PERBEDAAN ESP32 vs STM32 ────────────────────────────────────────</span>
+
+ ESP32:  Flash EKSTERNAL via SPI → rentan gangguan power saat boot
+ STM32:  Flash INTERNAL         → jauh lebih robust, tidak rentan
+  </div>
+
+  <div class="ok-box">
+    <div class="box-title">Kesimpulan Diagnosa</div>
+    Bukan murni masalah EMI &mdash; masalah utama adalah <strong>tegangan tidak stabil saat power-on</strong> yang mengkorupsi proses baca SPI Flash ESP32. STM32 lebih tepat karena menggunakan flash internal.
+  </div>
+</div>
+
+<!-- 4. MENGAPA STM32 LEBIH BAIK -->
+<div class="section">
+  <div class="section-title">4. Perbandingan ESP32 vs STM32 untuk Posisi Ini</div>
+  <table>
+    <tr>
+      <th>Aspek</th>
+      <th>ESP32</th>
+      <th>STM32 (Bluepill/Blackpill)</th>
+    </tr>
+    <tr>
+      <td>Tipe Flash</td>
+      <td><span class="badge badge-red">Eksternal SPI — rentan</span></td>
+      <td><span class="badge badge-green">Internal — robust</span></td>
+    </tr>
+    <tr>
+      <td>Boot saat power tidak stabil</td>
+      <td><span class="badge badge-red">Mudah hang</span></td>
+      <td><span class="badge badge-green">Reset bersih, tidak hang</span></td>
+    </tr>
+    <tr>
+      <td>Brownout detection</td>
+      <td>Ada, agresif</td>
+      <td>Ada, konfiguratif</td>
+    </tr>
+    <tr>
+      <td>Boot time</td>
+      <td>Lebih lama</td>
+      <td><span class="badge badge-green">Lebih cepat &amp; deterministik</span></td>
+    </tr>
+    <tr>
+      <td>Watchdog (IWDG)</td>
+      <td>Ada</td>
+      <td>Ada — <strong>aktifkan selalu</strong></td>
+    </tr>
+    <tr>
+      <td>3.3V GPIO → relay 5V active LOW</td>
+      <td>Bisa</td>
+      <td><span class="badge badge-green">Bisa langsung, tidak perlu level converter</span></td>
+    </tr>
+  </table>
+</div>
+
+<!-- 5. ALUR RANGKAIAN -->
+<div class="section">
+  <div class="section-title">5. Alur Rangkaian Perangkat Atas</div>
+
+  <div class="diagram">
+<span class="comment">┌─────────────────────────────────────────────────────────────────────┐</span>
+<span class="comment">│              RANGKAIAN POWER INPUT PERANGKAT ATAS                  │</span>
+<span class="comment">└─────────────────────────────────────────────────────────────────────┘</span>
+
+ Dari Relay              Filter Power              STM32 (Bluepill)
+ Perangkat Bawah
+                      ┌─[Ferrite Bead]─┬──[100nF]──GND
+      ───────────────►│               │
+                      │          [1000µF 25V]      VCC ◄───┤
+                      │               │            │       │
+                      └───────────────┴──► VCC     │    [100nF] dekat chip
+                                                   │       │
+                                                  GND    GND
+
+<span class="comment">┌─────────────────────────────────────────────────────────────────────┐</span>
+<span class="comment">│                   RC DELAY DI PIN NRST STM32                       │</span>
+<span class="comment">└─────────────────────────────────────────────────────────────────────┘</span>
+
+ VCC
+  │
+ [10kΩ]  ── mengatur kecepatan isi kapasitor
+  │
+  ├──────────────────────────────────► NRST (STM32)
+  │
+ [10µF]  ── menahan NRST tetap LOW ~100ms hingga tegangan stabil
+  │
+ GND
+
+ Timeline:
+  Relay ON ──► [░░░░░░░░░░░░░░] kapasitor mengisi, STM32 diam
+               [████████████████] kapasitor penuh → STM32 boot (power sudah stabil ✓)
+
+<span class="comment">┌─────────────────────────────────────────────────────────────────────┐</span>
+<span class="comment">│               RS485 WIRING KE STM32 (BLUEPILL)                     │</span>
+<span class="comment">└─────────────────────────────────────────────────────────────────────┘</span>
+
+ STM32 Bluepill          MAX485              Kabel STP
+  PA9  (TX) ──────────► DI
+  PA10 (RX) ◄──────────  RO
+  PA8  (GPIO) ─────────► DE ─┐
+                              ├── disambung
+                         RE ─┘
+
+                              A ──┐
+                                  ├─── ke ESP32 Perangkat Bawah
+                              B ──┘
+                         [120Ω] antara A-B  ← terminasi sisi STM32
+
+<span class="comment">┌─────────────────────────────────────────────────────────────────────┐</span>
+<span class="comment">│             KONTROL RELAY DARI STM32 (ACTIVE LOW)                  │</span>
+<span class="comment">└─────────────────────────────────────────────────────────────────────┘</span>
+
+ STM32 GPIO (3.3V)
+       │
+       │  LOW  = Relay ON   (PIN_ON  = LOW)
+       │  HIGH = Relay OFF  (PIN_OFF = HIGH)
+       │
+       └──────────────────────────────────► IN (Relay Modul 5V)
+                                           (Tidak perlu level converter)
+
+ Di dalam modul relay:
+  5V ──[resistor]──┬──► Optocoupler LED ──► Transistor ──► Relay Coil
+                   │
+                  IN ◄── STM32 GPIO (sinking current ke GND saat LOW)
+  </div>
+</div>
+
+<!-- 6. SNUBBER MOTOR -->
+<div class="section">
+  <div class="section-title">6. Proteksi Beban Motor (Rotator &amp; Fan)</div>
+  <div class="diagram">
+<span class="comment">   Relay Kontak             Motor (Rotator / Fan)</span>
+        │
+        ├──────────────────────────────────────► Terminal (+)
+        │                          ┌─[100Ω]─[100nF 100V]─┐
+        │                          │                      │
+        └──────────────────────────┴──────────────────────┴─► Terminal (-)
+                                   └── Snubber RC parallel ke motor ──┘
+
+  Fungsi: meredam voltage spike saat relay OFF (motor masih berputar)
+  Nilai: 100Ω + 100nF, rating tegangan 100V (wajib, bukan 50V)
+  </div>
+</div>
+
+<!-- 7. COMPONENT LIST -->
+<div class="section">
+  <div class="section-title">7. List Komponen yang Diperlukan</div>
+  <table>
+    <tr>
+      <th>#</th>
+      <th>Komponen</th>
+      <th>Nilai / Spesifikasi</th>
+      <th>Qty</th>
+      <th>Lokasi Pemasangan</th>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Kapasitor Elektrolit (Elco)</td>
+      <td>1000µF 25V</td>
+      <td>1</td>
+      <td>Input power perangkat atas (bulk)</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Kapasitor Keramik</td>
+      <td>100nF 50V</td>
+      <td>4</td>
+      <td>2 di filter input, 2 dekat VCC STM32</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Kapasitor Elektrolit (Elco)</td>
+      <td>10µF 16V</td>
+      <td>2</td>
+      <td>1 RC delay NRST, 1 lokal dekat STM32</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Resistor</td>
+      <td>10kΩ</td>
+      <td>1</td>
+      <td>RC delay di pin NRST STM32</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>Ferrite Bead</td>
+      <td>600Ω @ 100MHz</td>
+      <td>1</td>
+      <td>Jalur power input sebelum bulk cap</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>Kapasitor Keramik (Snubber Motor)</td>
+      <td>100nF <strong>100V</strong></td>
+      <td>2</td>
+      <td>Parallel di terminal Rotator &amp; Fan</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>Resistor (Snubber Motor)</td>
+      <td>100Ω</td>
+      <td>2</td>
+      <td>Seri dengan kapasitor snubber motor</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>Resistor Terminasi RS485</td>
+      <td>120Ω</td>
+      <td>2</td>
+      <td>Antara A-B: satu di sisi STM32, satu di sisi ESP32</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td>IC Transceiver RS485</td>
+      <td>MAX485 / SP3485</td>
+      <td>2</td>
+      <td>Satu di perangkat atas, satu di perangkat bawah</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>Kabel</td>
+      <td>STP Twisted Pair</td>
+      <td>secukupnya</td>
+      <td>Jalur komunikasi RS485</td>
+    </tr>
+    <tr>
+      <td>11</td>
+      <td>Dioda Flyback</td>
+      <td>1N4007</td>
+      <td>&mdash;</td>
+      <td><em>Sudah ada di modul relay</em></td>
+    </tr>
+    <tr>
+      <td>12</td>
+      <td>Level Converter</td>
+      <td>&mdash;</td>
+      <td>&mdash;</td>
+      <td><em>Tidak diperlukan (relay active LOW)</em></td>
+    </tr>
+  </table>
+</div>
+
+<!-- 8. LAYOUT MATRIX PCB -->
+<div class="section">
+  <div class="section-title">8. Panduan Layout Matrix PCB Perangkat Atas</div>
+  <div class="diagram">
+<span class="comment">┌─────────────────────────────────────────────────────────────────────┐</span>
+<span class="comment">│  AREA RELAY + BEBAN   │   AREA SINYAL (STM32 + RS485)              │</span>
+<span class="comment">├───────────────────────┤────────────────────────────────────────────┤</span>
+<span class="comment">│                       │                                            │</span>
+<span class="comment">│  [Relay Rotator]      │      [Bluepill / Blackpill]               │</span>
+<span class="comment">│  [Relay Flash]        │      [MAX485]                              │</span>
+<span class="comment">│  [Relay Fan]          │      [Bulk Cap 1000µF]                     │</span>
+<span class="comment">│  [Snubber RC]         │      [Decoupling 100nF]                    │</span>
+<span class="comment">│                       │      [RC Delay 10kΩ + 10µF]               │</span>
+<span class="comment">│                       │                                            │</span>
+<span class="comment">│         └─────────────┴── Ground Bus Tunggal ──────────────────┘  │</span>
+<span class="comment">└─────────────────────────────────────────────────────────────────────┘</span>
+
+ Aturan layout:
+  ✓ Dua area dipisahkan sejauh mungkin di matrix PCB
+  ✓ Ground bus: kawat tembaga tebal sepanjang board, semua GND tersambung ke sini
+  ✓ Kapasitor decoupling DEKAT chip (bukan jauh)
+  ✓ Kabel RS485 jauh dari kabel relay/motor (min 5 cm)
+  ✗ Jangan biarkan kabel sinyal berdekatan/paralel dengan kabel daya motor
+  </div>
+</div>
+
+<!-- 9. CHECKLIST -->
+<div class="section">
+  <div class="section-title">9. Checklist Implementasi</div>
+  <div class="grid-2">
+    <div class="card">
+      <h4>Hardware</h4>
+      <ul style="list-style: none; padding: 0;">
+        <li>☐ Pasang bulk kapasitor 1000µF 25V di input power</li>
+        <li>☐ Pasang ferrite bead sebelum bulk kapasitor</li>
+        <li>☐ Pasang 100nF ceramic dekat VCC pin STM32</li>
+        <li>☐ Pasang RC delay (10kΩ + 10µF) di pin NRST</li>
+        <li>☐ Pasang snubber RC di terminal Rotator</li>
+        <li>☐ Pasang snubber RC di terminal Fan</li>
+        <li>☐ Pasang MAX485 di kedua perangkat</li>
+        <li>☐ Resistor terminasi 120Ω di kedua ujung RS485</li>
+        <li>☐ Kabel STP untuk jalur RS485</li>
+        <li>☐ Ground bus di matrix PCB</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Software / Firmware</h4>
+      <ul style="list-style: none; padding: 0;">
+        <li>☐ Implementasi Modbus RTU di ESP32 (master)</li>
+        <li>☐ Implementasi Modbus RTU di STM32 (slave)</li>
+        <li>☐ Aktifkan IWDG (watchdog) di STM32</li>
+        <li>☐ Konfigurasi GPIO DE/RE MAX485 untuk half-duplex</li>
+        <li>☐ Test relay satu per satu</li>
+        <li>☐ Test RS485 pada baud rate rendah dahulu</li>
+        <li>☐ Test skenario power-on (relay bawah nyalakan perangkat atas)</li>
+        <li>☐ Verifikasi STM32 boot normal tanpa perlu reset manual</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- 10. CATATAN PENTING -->
+<div class="section">
+  <div class="section-title">10. Catatan Penting</div>
+  <div class="info-box">
+    <div class="box-title">Bluepill (Sementara)</div>
+    Banyak Bluepill di pasaran menggunakan chip clone GD32F103. Fungsional mirip STM32F103 tapi ada perbedaan timing. UART1 (PA9/PA10) paling stabil untuk RS485. Tambahkan 100nF di pin 3.3V Bluepill.
+  </div>
+  <div class="info-box">
+    <div class="box-title">Blackpill (Target)</div>
+    STM32F401/F411 lebih kapabel dan lebih stabil. Recommended untuk versi final. Pin UART sama prinsipnya, konfigurasikan sesuai pinout Blackpill.
+  </div>
+  <div class="warn-box">
+    <div class="box-title">Lampu Flash — Perlu Investigasi Lebih Lanjut</div>
+    Jika lampu flash berjenis <strong>Xenon / Strobe</strong>: menggunakan high-voltage inverter yang merupakan sumber EMI sangat kuat. Perlu shielding fisik pada kabelnya dan dijauhkan dari area STM32. Jika berjenis <strong>LED</strong>: aman, tidak ada tindakan khusus selain flyback di relay (sudah ada).
+  </div>
+</div>
+
+<div class="footer">
+  Dokumen ini merupakan ringkasan diskusi teknis &mdash; 7 Juni 2026<br>
+  Dibuat dengan Claude Code (Anthropic)
+</div>
+
+</body>
+</html>

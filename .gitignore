@@ -1,0 +1,23 @@
+# Build artifacts
+Debug/
+Release/
+*.o
+*.d
+*.elf
+*.map
+*.list
+*.su
+*.cyclo
+objects.list
+objects.mk
+sources.mk
+
+# Serial logs
+esp32-lower-device/logs/
+
+# Claude Code
+.claude/
+
+# IDE / OS
+.DS_Store
+Thumbs.db
